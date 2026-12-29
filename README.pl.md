@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<a href="https://freudenberger.github.io/three-minutes-slow-trailer/?lang=pl"><img src="images/title.pl.png" width="100%" alt="Miles of Static: Trzy minuty spóźnienia. Kombi jedzie w stronę zachodu słońca drogą, która wysnuwa się z kasety."></a>
+<a href="https://freudenberger.github.io/three-minutes-slow-trailer/pl/"><img src="images/title.pl.png" width="100%" alt="Miles of Static: Trzy minuty spóźnienia. Kombi jedzie w stronę zachodu słońca drogą, która wysnuwa się z kasety."></a>
 
 <br><br>
 
@@ -10,7 +10,7 @@
 
 <br>
 
-<a href="https://freudenberger.github.io/three-minutes-slow-trailer/?lang=pl"><img src="images/watch.pl.svg" width="340" alt="Obejrzyj zwiastun"></a>
+<a href="https://freudenberger.github.io/three-minutes-slow-trailer/pl/"><img src="images/watch.pl.svg" width="340" alt="Obejrzyj zwiastun"></a>
 
 <sub>Około trzech minut · działa w przeglądarce · najlepiej w słuchawkach</sub>
 
@@ -49,7 +49,7 @@ Gdzieś przed Westhaven zrozumiesz, po co mu ta taśma. I dlaczego nie chciał, 
 
 | | |
 |:--|:--|
-| **Obejrzyj** | [freudenberger.github.io/three-minutes-slow-trailer](https://freudenberger.github.io/three-minutes-slow-trailer/?lang=pl) |
+| **Obejrzyj** | [freudenberger.github.io/three-minutes-slow-trailer/pl](https://freudenberger.github.io/three-minutes-slow-trailer/pl/) |
 | **Języki** | polski, angielski |
 | **Wymagania** | aktualna przeglądarka na komputerze, z obsługą WebGL 2 |
 

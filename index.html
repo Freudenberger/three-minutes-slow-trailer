@@ -3,150 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+"use strict";
+(function () {   // before anything is drawn: the address, then an earlier choice, then the browser; the Polish page has its own address
+  let lang = new URLSearchParams(location.search).get("lang");
+  try { lang = lang || localStorage.getItem("three-minutes-slow-lang"); } catch (e) { /* not allowed to remember */ }
+  if (lang !== "en" && lang !== "pl") lang = (navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en";
+  if (lang === "pl") location.replace("pl/");
+})();
+</script>
 <meta name="author" content="Freudenberger">
 <title>Three Minutes Slow · Miles of Static</title>
 <meta name="description" content="September 1982. Seven hundred miles for a tape Walter won't talk about. Watch the teaser in your browser.">
 <meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://freudenberger.github.io/three-minutes-slow-trailer/">
+<link rel="alternate" hreflang="en" href="https://freudenberger.github.io/three-minutes-slow-trailer/">
+<link rel="alternate" hreflang="pl" href="https://freudenberger.github.io/three-minutes-slow-trailer/pl/">
+<link rel="alternate" hreflang="x-default" href="https://freudenberger.github.io/three-minutes-slow-trailer/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Miles of Static">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
 <meta property="og:title" content="Miles of Static: Three Minutes Slow">
 <meta property="og:description" content="September 1982. Seven hundred miles for a tape Walter won't talk about.">
 <meta property="og:url" content="https://freudenberger.github.io/three-minutes-slow-trailer/">
 <meta property="og:image" content="https://freudenberger.github.io/three-minutes-slow-trailer/images/share.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Miles of Static: Three Minutes Slow. A station wagon drives into the sunset on a road that unwinds from a cassette.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script>
-"use strict";
-(function () {   // before anything is drawn: the address, then an earlier choice, then the browser
-  let lang = new URLSearchParams(location.search).get("lang");
-  try { lang = lang || localStorage.getItem("three-minutes-slow-lang"); } catch (e) { /* not allowed to remember */ }
-  if (lang !== "en" && lang !== "pl") lang = (navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en";
-  document.documentElement.lang = lang;
-})();
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Three Minutes Slow",
+  "alternateName": "Trzy minuty spóźnienia",
+  "url": "https://freudenberger.github.io/three-minutes-slow-trailer/",
+  "image": "https://freudenberger.github.io/three-minutes-slow-trailer/images/share.png",
+  "description": "September 1982. Seven hundred miles for a tape Walter won't talk about.",
+  "genre": "Narrative adventure",
+  "playMode": "SinglePlayer",
+  "inLanguage": [
+    "en",
+    "pl"
+  ],
+  "creativeWorkStatus": "In development",
+  "author": {
+    "@type": "Person",
+    "name": "Freudenberger",
+    "url": "https://github.com/Freudenberger"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Miles of Static"
+  }
+}
 </script>
 </head>
 <body>
 <div id="page">
 <header>
-  <img lang="en" loading="lazy" src="images/title.png" width="1672" height="941" alt="Miles of Static: Three Minutes Slow">
-  <img lang="pl" loading="lazy" src="images/title.pl.png" width="1672" height="941" alt="Miles of Static: Trzy minuty spóźnienia">
+  <img src="images/title.png" width="1672" height="941" alt="Miles of Static: Three Minutes Slow">
   <div id="start">
     <button id="watch" type="button">
       <svg viewBox="0 0 20 24" width="16" height="20" aria-hidden="true"><path d="M1 1 19 12 1 23Z" fill="currentColor"/></svg>
-      <span lang="en">Watch the teaser</span><span lang="pl">Obejrzyj zwiastun</span>
+      Watch the teaser
     </button>
-    <p class="quiet" id="facts"><span lang="en">About three minutes · best with headphones</span><span lang="pl">Około trzech minut · najlepiej w słuchawkach</span></p>
-    <p class="quiet" id="phone"><span lang="en">The teaser is made for a computer. On a phone it may not start.</span><span lang="pl">Zwiastun powstał z myślą o komputerze. Na telefonie może się nie uruchomić.</span></p>
+    <p class="quiet" id="facts">About three minutes · best with headphones</p>
+    <p class="quiet" id="phone">The teaser is made for a computer. On a phone it may not start.</p>
   </div>
-  <button id="lang" type="button"><span lang="en" aria-label="Polska wersja"><b>EN</b> <i>PL</i></span><span lang="pl" aria-label="English version"><i>EN</i> <b>PL</b></span></button>
+  <a id="lang" href="pl/" hreflang="pl" lang="pl" aria-label="Polska wersja"><b>EN</b> <i>PL</i></a>
 </header>
 
 <main>
-  <section lang="en">
+  <section>
     <h1>September 1982. Seven hundred miles for a tape Walter won't talk about.</h1>
     <p>“Seven hundred miles? For a tape?” asks the clerk at the post office. Walter doesn't answer.</p>
     <p>It is March. The damaged tape goes to a friend who minds a radio station near Westhaven. In September a letter comes: part of it has been saved. Walter has until Thursday, eight in the evening. Then the station closes and everything goes.</p>
     <p>The tape could have come by mail. On Tuesday morning Walter puts a closed suitcase in the station wagon and heads west.</p>
   </section>
-  <section lang="pl">
-    <h1>Wrzesień 1982. Siedemset mil po taśmę, o której Walter nie chce rozmawiać.</h1>
-    <p>„Siedemset mil? Po taśmę?” – pyta urzędniczka na poczcie. Walter nie odpowiada.</p>
-    <p>Jest marzec. Uszkodzona taśma jedzie do kolegi, który pilnuje stacji radiowej pod Westhaven. We wrześniu przychodzi list: część udało się odzyskać. Walter ma czas do czwartku, do ósmej wieczorem. Potem stację zamykają i wszystko wywożą.</p>
-    <p>Taśma mogła wrócić pocztą. We wtorek rano Walter stawia w kombi zamkniętą walizkę i rusza na zachód.</p>
-  </section>
 
   <div id="pictures">
-    <img src="images/road.png" width="640" height="360" loading="lazy" alt="The road through farmland, seen from behind the wheel / Droga przez pola widziana zza kierownicy">
-    <img src="images/motel.png" width="640" height="360" loading="lazy" alt="Walter in a motel room with one lamp on / Walter w pokoju motelowym przy jednej zapalonej lampie">
-    <img src="images/phone.png" width="640" height="360" loading="lazy" alt="Walter at a pay phone at night / Walter nocą przy automacie telefonicznym">
+    <img src="images/road.png" width="640" height="360" loading="lazy" alt="The road through farmland, seen from behind the wheel">
+    <img src="images/motel.png" width="640" height="360" loading="lazy" alt="Walter in a motel room with one lamp on">
+    <img src="images/phone.png" width="640" height="360" loading="lazy" alt="Walter at a pay phone at night">
   </div>
 
-  <section lang="en">
+  <section>
     <p>Ahead of you are three days at the wheel of an old station wagon. Radio stations come in and fade into static a few miles on, and along the road there are motels, diners and people to talk to.</p>
     <p>At night Walter stops at a pay phone and asks for his home number. After three minutes the operator comes on. He hangs up and drives on.</p>
     <p>Somewhere before Westhaven you will understand what he wants with that tape. And why he didn't want it to come by mail.</p>
     <p class="quiet"><b>Three Minutes Slow</b> is a single-player game, the first episode of <i>Miles of Static</i>. It is still being made, and pictures and sound may change. Planned release: 2027.</p>
   </section>
-  <section lang="pl">
-    <p>Przed tobą trzy dni za kierownicą starego kombi. Stacje w radiu pojawiają się i po kilku milach toną w szumie, a przy drodze czekają motele, bary i ludzie, z którymi można pogadać.</p>
-    <p>Nocą Walter zatrzymuje się przy automacie i prosi o połączenie z domem. Po trzech minutach odzywa się centrala. Walter odkłada słuchawkę i jedzie dalej.</p>
-    <p>Gdzieś przed Westhaven zrozumiesz, po co mu ta taśma. I dlaczego nie chciał, żeby przyszła pocztą.</p>
-    <p class="quiet"><b>Trzy minuty spóźnienia</b> (<i>Three Minutes Slow</i>) to gra dla jednego gracza, pierwsza część cyklu <i>Miles of Static</i>. Wciąż powstaje, więc grafika i dźwięk mogą się jeszcze zmienić. Planowana premiera: 2027.</p>
-  </section>
 </main>
 
 <footer class="quiet">
-  <p><span lang="en">Concept, screenplay, direction and production: Freudenberger</span><span lang="pl">Pomysł, scenariusz, reżyseria i wykonanie: Freudenberger</span></p>
-  <p><span lang="en">Music and artwork made with the help of AI tools, under the author's direction.</span><span lang="pl">Muzyka i grafiki powstały z pomocą narzędzi AI, pod kierunkiem autora.</span></p>
+  <p>Concept, screenplay, direction and production: Freudenberger</p>
+  <p>Music and artwork made with the help of AI tools, under the author's direction.</p>
   <p>© 2026 Freudenberger ·
-    <a href="https://github.com/Freudenberger/three-minutes-slow-trailer"><span lang="en">Follow on GitHub</span><span lang="pl">Obserwuj na GitHubie</span></a> ·
-    <a href="https://github.com/Freudenberger/three-minutes-slow-trailer/blob/main/LICENSE.md"><span lang="en">All rights reserved</span><span lang="pl">Wszelkie prawa zastrzeżone</span></a> ·
-    <a href="https://github.com/Freudenberger/three-minutes-slow-trailer/blob/main/THIRD-PARTY.md"><span lang="en">Made with Godot Engine and parts by others</span><span lang="pl">Godot Engine i licencje użytych składników</span></a></p>
+    <a href="https://github.com/Freudenberger/three-minutes-slow-trailer">Follow on GitHub</a> ·
+    <a href="https://github.com/Freudenberger/three-minutes-slow-trailer/blob/main/LICENSE.md">All rights reserved</a> ·
+    <a href="https://github.com/Freudenberger/three-minutes-slow-trailer/blob/main/THIRD-PARTY.md">Made with Godot Engine and parts by others</a></p>
 </footer>
 </div>
 
 <div id="screen" hidden>
   <nav>
-    <button id="close" type="button"><span aria-hidden="true">✕</span> <span lang="en">Close</span><span lang="pl">Zamknij</span></button>
-    <button id="full" type="button"><span aria-hidden="true">⛶</span> <span lang="en">Full screen</span><span lang="pl">Pełny ekran</span></button>
+    <button id="close" type="button"><span aria-hidden="true">✕</span> Close</button>
+    <button id="full" type="button"><span aria-hidden="true">⛶</span> Full screen</button>
   </nav>
 </div>
 
-<noscript><p class="quiet" style="text-align:center">The teaser needs JavaScript. / Zwiastun potrzebuje JavaScriptu.</p></noscript>
-<script>
-"use strict";
-const $ = id => document.getElementById(id);
-let frame = null, hiding = 0;
-
-$("lang").onclick = () => {
-  const lang = document.documentElement.lang === "pl" ? "en" : "pl";
-  document.documentElement.lang = lang;
-  try { localStorage.setItem("three-minutes-slow-lang", lang); } catch (e) { /* only for this visit then */ }
-};
-
-function awake() {   // the two buttons show themselves for a moment, so that they are not in the picture
-  $("screen").classList.add("awake");
-  clearTimeout(hiding);
-  hiding = setTimeout(() => $("screen").classList.remove("awake"), 2500);
-}
-
-function start() {   // nothing of the teaser is loaded before this
-  frame = document.createElement("iframe");
-  frame.title = "Three Minutes Slow";
-  frame.allow = "fullscreen; autoplay";
-  frame.src = "play/index.html?lang=" + document.documentElement.lang;
-  frame.onload = () => {
-    frame.contentWindow.focus();
-    frame.contentWindow.addEventListener("mousemove", awake);
-  };
-  $("screen").prepend(frame);
-  $("screen").hidden = false;
-  $("page").hidden = true;
-  $("full").hidden = !document.fullscreenEnabled;
-  awake();
-}
-
-function stop() {   // the frame goes, and its memory and sound with it
-  if (document.fullscreenElement) document.exitFullscreen();
-  frame.remove();
-  frame = null;
-  $("screen").hidden = true;
-  $("page").hidden = false;
-  $("watch").focus();
-}
-
-$("watch").onclick = () => { history.pushState({ screen: true }, ""); start(); };
-$("close").onclick = () => history.back();
-window.onpopstate = () => { if (frame) stop(); };   // so the button "back" of the browser closes it too
-$("full").onclick = () => {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else $("screen").requestFullscreen().catch(() => { $("full").hidden = true; });
-  frame.contentWindow.focus();
-};
-$("screen").addEventListener("mousemove", awake);
-$("screen").addEventListener("focusin", awake);
-</script>
+<noscript><p class="quiet" style="text-align:center">The teaser needs JavaScript.</p></noscript>
+<script src="page.js"></script>
 </body>
 </html>

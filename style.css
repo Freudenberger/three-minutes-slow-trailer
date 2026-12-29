@@ -1,7 +1,6 @@
 :root { color-scheme: dark; --cream: #fbe0ae; --amber: #f29a1f; --quiet: #a39472; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html[lang=en] [lang=pl], html[lang=pl] [lang=en] { display: none; }
 body { margin: 0; background: #000; color: var(--cream); font: 18px/1.7 Georgia, 'Times New Roman', serif; }
 a { color: inherit; text-underline-offset: .2em; }
 a:hover { color: var(--amber); }
@@ -17,7 +16,7 @@ header img { display: block; width: 100%; height: auto; }
 #watch svg { color: var(--amber); }
 #watch:hover, #watch:hover svg { background: var(--amber); color: #0a0a09; }
 #phone { display: none; }
-#lang { position: absolute; right: 16px; top: 16px; padding: 8px 12px; border: 0; background: none; color: var(--quiet); font: 16px Georgia, serif; letter-spacing: .08em; cursor: pointer; }
+#lang { position: absolute; right: 16px; top: 16px; padding: 8px 12px; border: 0; background: none; color: var(--quiet); font: 16px Georgia, serif; letter-spacing: .08em; text-decoration: none; }
 #lang i { font-style: normal; }
 #lang b { color: var(--cream); border-bottom: 2px solid var(--amber); }
 #lang:hover i { color: var(--cream); }
