@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!-- The page in the browser while the game or the teaser loads, so its words fit both. Godot fills in the words that begin with a dollar sign.
+     The needle of a car radio goes along the dial as the files arrive, and the noise turns into a clear signal. ?lang=pl or ?lang=en sets the language. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Freudenberger">
+<title>Three Minutes Slow</title>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<style>
+html, body { margin: 0; height: 100%; background: #0a0a09; overflow: hidden; touch-action: none; }
+#canvas { display: block; }
+#canvas:focus { outline: none; }
+[hidden] { display: none !important; }
+html[lang=en] [lang=pl], html[lang=pl] [lang=en] { display: none; }
+
+#radio { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(14px, 3.4vh, 30px);
+  background: #0a0a09; color: #fbe0ae; font-family: Georgia, 'Times New Roman', serif; text-align: center; transition: opacity .7s ease .9s; }
+#radio.found { opacity: 0; pointer-events: none; }
+h1 { margin: 0; font-size: clamp(20px, 3.4vw, 40px); font-weight: bold; letter-spacing: .28em; text-indent: .28em; }
+h1 small { display: block; margin-top: .7em; color: #f29a1f; font-size: .5em; letter-spacing: .34em; text-indent: .34em; }
+#set { width: min(86vw, 560px); }
+#wave { display: block; width: 100%; height: 56px; }
+#dial { display: block; width: 100%; height: auto; }
+#glow { opacity: .3; transition: opacity .5s; }
+.found #glow { opacity: 1; }
+#lamp { fill: #3a1712; transition: fill .3s; }
+.found #lamp { fill: #ffc65a; }
+#dial text { font: bold 17px Georgia, 'Times New Roman', serif; fill: #e9e2b0; text-anchor: middle; }
+#says { min-height: 3.2em; font-size: 17px; line-height: 1.6; }
+#much { color: #9c8c6a; font-size: 14px; font-variant-numeric: tabular-nums; }
+#trouble { max-width: 34em; padding: 0 24px; font-size: 17px; line-height: 1.6; }
+#detail { color: #9c8c6a; font: 13px/1.5 Consolas, monospace; overflow-wrap: anywhere; }
+button { padding: 12px 26px; border: 2px solid #f29a1f; border-radius: 6px; background: none; color: #fbe0ae; font: bold 16px Georgia, serif; letter-spacing: .08em; cursor: pointer; }
+button:hover, button:focus-visible { background: #f29a1f; color: #0a0a09; outline: none; }
+@media (max-height: 420px) { h1 small, #wave { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<noscript><p style="position:absolute;inset:40% 24px auto;color:#fbe0ae;text-align:center;z-index:1">This page needs JavaScript. / Ta strona potrzebuje JavaScriptu.</p></noscript>
+
+<div id="radio">
+  <h1>MILES OF STATIC<small>THREE MINUTES SLOW</small></h1>
+  <div id="set" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="says">
+    <canvas id="wave" width="1120" height="112" aria-hidden="true"></canvas>
+    <svg id="dial" viewBox="0 0 560 150" aria-hidden="true">
+      <defs><linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d9a4e"/><stop offset="1" stop-color="#4d6a35"/></linearGradient></defs>
+      <rect width="560" height="150" rx="6" fill="#571d15"/>
+      <rect width="560" height="7" rx="3" fill="#a5432a"/>
+      <rect x="22" y="20" width="516" height="74" rx="3" fill="#0a0a09"/>
+      <rect x="28" y="26" width="504" height="62" fill="#2c3d22"/>
+      <rect id="glow" x="28" y="26" width="504" height="62" fill="url(#light)"/>
+      <g id="scale" stroke="#e9e2b0" stroke-width="2"></g>
+      <g id="keys" fill="#8b8574" stroke="#0a0a09" stroke-width="3"></g>
+      <circle id="lamp" cx="519" cy="117" r="7" stroke="#0a0a09" stroke-width="3"/>
+      <g id="needle"><rect x="-6" y="26" width="12" height="62" fill="#ff5a38" opacity=".25"/><rect x="-2" y="22" width="4" height="70" fill="#ff5a38"/></g>
+    </svg>
+  </div>
+  <div id="says" role="status">
+    <div id="searching"><span lang="en">Looking for a station…</span><span lang="pl">Szukam stacji…</span></div>
+    <div id="nearly" hidden><span lang="en">Something is coming through…</span><span lang="pl">Coś już słychać…</span></div>
+    <div id="slow" hidden><span lang="en">Weak signal. This is taking longer than usual.</span><span lang="pl">Słaby sygnał. To trwa dłużej niż zwykle.</span></div>
+    <div id="much" aria-hidden="true">&nbsp;</div>
+  </div>
+  <div id="trouble" role="alert" hidden>
+    <p data-why="browser" hidden><span lang="en">This browser cannot manage it. Try a current Chrome, Edge or Firefox on a computer.</span><span lang="pl">Ta przeglądarka sobie nie poradzi. Spróbuj na komputerze, w aktualnym Chrome, Edge albo Firefoksie.</span></p>
+    <p data-why="file" hidden><span lang="en">This page does not start from a file on the disk. Open it at its web address.</span><span lang="pl">Ta strona nie uruchomi się z pliku na dysku. Otwórz ją pod jej adresem.</span></p>
+    <p data-why="lost" hidden><span lang="en">We lost the station. The page could not be loaded.</span><span lang="pl">Zgubiliśmy stację. Nie udało się wczytać strony.</span></p>
+    <p id="detail"></p>
+    <button id="again" type="button"><span lang="en">Try again</span><span lang="pl">Spróbuj jeszcze raz</span></button>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const asked = new URLSearchParams(location.search).get("lang");
+const lang = ["en", "pl"].includes(asked) ? asked : (navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en";
+document.documentElement.lang = lang;
+$("canvas").setAttribute("aria-label", "Miles of Static: Three Minutes Slow");
+if (asked === lang) {   // Godot asks the browser for its language, so the browser answers with the one that was chosen
+  try { Object.defineProperty(navigator, "language", { get: () => lang, configurable: true }); } catch (e) { /* then it stays the one of the browser */ }
+}
+
+const FIRST = 52, LAST = 508, STATION = 404;   // the ends of the dial, and where the needle finds something
+const svg = (parent, name, values, text) => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const k in values) e.setAttribute(k, values[k]);
+  if (text) e.textContent = text;
+  $(parent).append(e);
+};
+for (let mhz = 88; mhz <= 108; mhz++) {
+  const x = FIRST + (LAST - FIRST) * (mhz - 88) / 20, named = mhz % 4 === 0;
+  svg("scale", "line", { x1: x, x2: x, y1: named ? 64 : 72, y2: 82 });
+  if (named) svg("scale", "text", { x, y: 52, stroke: "none" }, mhz);
+}
+for (let i = 0; i < 5; i++) svg("keys", "rect", { x: 28 + i * 94, y: 104, width: 86, height: 27, rx: 3 });
+
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pen = $("wave").getContext("2d");
+let part = 0, shown = 0, ended = false, running = false, moved = performance.now();
+
+function draw(now) {
+  if (!$("radio")) return;
+  shown += (part - shown) * (still ? 1 : .08);
+  const shake = still || shown > .97 ? 0 : Math.sin(now / 90) * 1.2 * (1 - shown);
+  $("needle").setAttribute("transform", `translate(${(FIRST + (STATION - FIRST) * shown + shake).toFixed(1)})`);
+  const w = pen.canvas.width, h = pen.canvas.height, clear = shown * shown;
+  pen.clearRect(0, 0, w, h);
+  pen.strokeStyle = "#f29a1f";
+  pen.lineWidth = 3;
+  pen.beginPath();
+  for (let x = 0; x <= w; x += 5) {
+    const middle = Math.sin(Math.PI * x / w);
+    const noise = ended ? 0 : (still ? Math.sin(x * 12.9898) * 43758.5453 % 1 : Math.random() * 2 - 1) * (1 - clear) * .8;
+    const tone = ended ? 0 : Math.sin(x / 26 + (still ? 0 : now / 160)) * clear * .7;
+    pen.lineTo(x, h / 2 + (noise + tone) * middle * h * .46);
+  }
+  pen.stroke();
+  if (!(still && ended)) requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+function progress(now, all) {
+  if (!(now > 0 && all > 0)) return;
+  const next = Math.min(now / all, 1);
+  if (next > part) { moved = performance.now(); $("slow").hidden = true; }
+  part = Math.max(part, next);
+  const whole = part >= 1;
+  $("searching").hidden = whole;
+  $("nearly").hidden = !whole;
+  $("much").textContent = whole ? "\u00a0" : `${Math.round(now / 1e6)} / ${Math.round(all / 1e6)} MB`;
+  $("set").setAttribute("aria-valuenow", Math.round(part * 100));
+}
+const watch = setInterval(() => {
+  const late = performance.now() - moved > 20000;
+  $("slow").hidden = !late;
+  if (late) $("searching").hidden = $("nearly").hidden = true;
+  else { $("searching").hidden = part >= 1; $("nearly").hidden = part < 1; }
+}, 1000);
+
+function found() {
+  if (ended) return;
+  running = true;
+  clearInterval(watch);
+  part = 1;
+  $("radio").classList.add("found");
+  $("canvas").focus();
+  setTimeout(() => $("radio").remove(), 1800);
+}
+
+function trouble(why, detail) {
+  if (ended || running) return;
+  clearInterval(watch);
+  ended = true;
+  $("says").hidden = true;
+  $("trouble").hidden = false;
+  $("trouble").querySelector(`[data-why=${why}]`).hidden = false;
+  $("again").hidden = why !== "lost";
+  $("detail").textContent = detail ? String(detail.message || detail) : "";
+  if (detail) console.error(detail);
+}
+$("again").onclick = () => location.reload();
+window.addEventListener("unhandledrejection", e => trouble("lost", e.reason));   // a file that does not arrive: Godot itself tells nobody
+</script>
+<script>
+"use strict";   // a hidden tab draws nothing, so nothing may be heard in it either: every sound waits where it is, and goes on with the picture
+const heard = [], waiting = [];
+if (window.AudioContext) window.AudioContext = class extends window.AudioContext { constructor(...how) { super(...how); heard.push(this); } };
+window.heardSeconds = () => heard.length ? heard[0].currentTime : 0;   // the game asks how far a song is
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) for (const sound of heard) { if (sound.state === "running") { waiting.push(sound); sound.suspend(); } }
+  else for (const sound of waiting.splice(0)) sound.resume();
+});
+</script>
+<script src="index.js"></script>
+<script>
+"use strict";
+if (location.protocol === "file:") trouble("file");
+else if (typeof Engine === "undefined") trouble("lost");
+else {
+  const missing = Engine.getMissingFeatures({ threads: false });
+  if (missing.length) trouble("browser", missing.join(", "));
+  else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11950824,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({ onProgress: progress }).then(found, e => trouble("lost", e));
+}
+</script>
+</body>
+</html>
+

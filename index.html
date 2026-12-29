@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Freudenberger">
+<title>Three Minutes Slow · Miles of Static</title>
+<meta name="description" content="September 1982. Seven hundred miles, one suitcase, and a tape that has to be picked up by Thursday. Watch the teaser in your browser.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Miles of Static: Three Minutes Slow">
+<meta property="og:description" content="September 1982. Seven hundred miles, one suitcase, and a tape that has to be picked up by Thursday.">
+<meta property="og:url" content="https://freudenberger.github.io/three-minutes-slow-trailer/">
+<meta property="og:image" content="https://freudenberger.github.io/three-minutes-slow-trailer/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+"use strict";
+(function () {   // before anything is drawn: the address, then an earlier choice, then the browser
+  let lang = new URLSearchParams(location.search).get("lang");
+  try { lang = lang || localStorage.getItem("three-minutes-slow-lang"); } catch (e) { /* not allowed to remember */ }
+  if (lang !== "en" && lang !== "pl") lang = (navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en";
+  document.documentElement.lang = lang;
+})();
+</script>
+</head>
+<body>
+<div id="page">
+<header>
+  <img lang="en" loading="lazy" src="images/title.png" width="1672" height="941" alt="Miles of Static: Three Minutes Slow">
+  <img lang="pl" loading="lazy" src="images/title.pl.png" width="1672" height="941" alt="Miles of Static: Trzy minuty spóźnienia">
+  <div id="start">
+    <button id="watch" type="button">
+      <svg viewBox="0 0 20 24" width="16" height="20" aria-hidden="true"><path d="M1 1 19 12 1 23Z" fill="currentColor"/></svg>
+      <span lang="en">Watch the teaser</span><span lang="pl">Obejrzyj zwiastun</span>
+    </button>
+    <p class="quiet" id="facts"><span lang="en">About three minutes · best with headphones</span><span lang="pl">Około trzech minut · najlepiej w słuchawkach</span></p>
+    <p class="quiet" id="phone"><span lang="en">The teaser is made for a computer. On a phone it may not start.</span><span lang="pl">Zwiastun powstał z myślą o komputerze. Na telefonie może się nie uruchomić.</span></p>
+  </div>
+  <button id="lang" type="button"><span lang="en" aria-label="Polska wersja"><b>EN</b> <i>PL</i></span><span lang="pl" aria-label="English version"><i>EN</i> <b>PL</b></span></button>
+</header>
+
+<main>
+  <section lang="en">
+    <h1>September 1982. Seven hundred miles, one suitcase, and a tape that has to be picked up by Thursday.</h1>
+    <p>In March, Walter mails a damaged tape to a friend in Westhaven. In September a letter comes back: part of it has been saved. He has until Thursday, eight in the evening. Then the station closes and everything goes.</p>
+    <p>He could have it mailed. He gets in the car.</p>
+  </section>
+  <section lang="pl">
+    <h1>Wrzesień 1982. Siedemset mil, jedna walizka i taśma, którą trzeba odebrać do czwartku.</h1>
+    <p>W marcu Walter wysyła uszkodzoną taśmę koledze w Westhaven. We wrześniu przychodzi list: część udało się odzyskać. Taśma czeka na stacji do czwartku, do ósmej wieczorem. Potem stację zamykają i wszystko wywożą.</p>
+    <p>Mógłby poprosić, żeby mu ją odesłano. Woli pojechać sam.</p>
+  </section>
+
+  <div id="pictures">
+    <img src="images/road.png" width="640" height="360" loading="lazy" alt="The road through farmland, seen from behind the wheel / Droga przez pola widziana zza kierownicy">
+    <img src="images/motel.png" width="640" height="360" loading="lazy" alt="Walter in a motel room with one lamp on / Walter w pokoju motelowym przy jednej zapalonej lampie">
+    <img src="images/phone.png" width="640" height="360" loading="lazy" alt="Walter at a pay phone at night / Walter nocą przy automacie telefonicznym">
+  </div>
+
+  <section lang="en">
+    <p><b>Three Minutes Slow</b> is a single-player road story, part of the <i>Miles of Static</i> series. You drive an old station wagon west, turn the radio dial, read a paper map, and decide where to stop and who to talk to.</p>
+    <p class="quiet">The game is still being made. Pictures and sound may change.</p>
+  </section>
+  <section lang="pl">
+    <p><b>Trzy minuty spóźnienia</b> to opowieść drogi dla jednego gracza, część cyklu <i>Miles of Static</i>. Jedziesz starym kombi na zachód, szukasz stacji w radiu, czytasz papierową mapę i decydujesz, gdzie stanąć i z kim porozmawiać.</p>
+    <p class="quiet">Gra wciąż powstaje. Grafika i dźwięk mogą się zmienić.</p>
+  </section>
+</main>
+
+<footer class="quiet">
+  <p><span lang="en">Concept, screenplay, direction and production: Freudenberger</span><span lang="pl">Pomysł, scenariusz, reżyseria i wykonanie: Freudenberger</span></p>
+  <p><span lang="en">Music and artwork made with the help of AI tools, under the author's direction.</span><span lang="pl">Muzyka i grafiki powstały z pomocą narzędzi AI, pod kierunkiem autora.</span></p>
+  <p>© 2026 Freudenberger ·
+    <a href="https://github.com/Freudenberger/three-minutes-slow-trailer"><span lang="en">Follow on GitHub</span><span lang="pl">Obserwuj na GitHubie</span></a> ·
+    <a href="https://github.com/Freudenberger/three-minutes-slow-trailer/blob/main/LICENSE.md"><span lang="en">All rights reserved</span><span lang="pl">Wszelkie prawa zastrzeżone</span></a> ·
+    <a href="https://github.com/Freudenberger/three-minutes-slow-trailer/blob/main/THIRD-PARTY.md"><span lang="en">Made with Godot Engine and parts by others</span><span lang="pl">Godot Engine i licencje innych autorów</span></a></p>
+</footer>
+</div>
+
+<div id="screen" hidden>
+  <nav>
+    <button id="close" type="button"><span aria-hidden="true">✕</span> <span lang="en">Close</span><span lang="pl">Zamknij</span></button>
+    <button id="full" type="button"><span aria-hidden="true">⛶</span> <span lang="en">Full screen</span><span lang="pl">Pełny ekran</span></button>
+  </nav>
+</div>
+
+<noscript><p class="quiet" style="text-align:center">The teaser needs JavaScript. / Zwiastun potrzebuje JavaScriptu.</p></noscript>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let frame = null, hiding = 0;
+
+$("lang").onclick = () => {
+  const lang = document.documentElement.lang === "pl" ? "en" : "pl";
+  document.documentElement.lang = lang;
+  try { localStorage.setItem("three-minutes-slow-lang", lang); } catch (e) { /* only for this visit then */ }
+};
+
+function awake() {   // the two buttons show themselves for a moment, so that they are not in the picture
+  $("screen").classList.add("awake");
+  clearTimeout(hiding);
+  hiding = setTimeout(() => $("screen").classList.remove("awake"), 2500);
+}
+
+function start() {   // nothing of the teaser is loaded before this
+  frame = document.createElement("iframe");
+  frame.title = "Three Minutes Slow";
+  frame.allow = "fullscreen; autoplay";
+  frame.src = "play/index.html?lang=" + document.documentElement.lang;
+  frame.onload = () => {
+    frame.contentWindow.focus();
+    frame.contentWindow.addEventListener("mousemove", awake);
+  };
+  $("screen").prepend(frame);
+  $("screen").hidden = false;
+  $("page").hidden = true;
+  $("full").hidden = !document.fullscreenEnabled;
+  awake();
+}
+
+function stop() {   // the frame goes, and its memory and sound with it
+  if (document.fullscreenElement) document.exitFullscreen();
+  frame.remove();
+  frame = null;
+  $("screen").hidden = true;
+  $("page").hidden = false;
+  $("watch").focus();
+}
+
+$("watch").onclick = () => { history.pushState({ screen: true }, ""); start(); };
+$("close").onclick = () => history.back();
+window.onpopstate = () => { if (frame) stop(); };   // so the button "back" of the browser closes it too
+$("full").onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else $("screen").requestFullscreen().catch(() => { $("full").hidden = true; });
+  frame.contentWindow.focus();
+};
+$("screen").addEventListener("mousemove", awake);
+$("screen").addEventListener("focusin", awake);
+</script>
+</body>
+</html>
