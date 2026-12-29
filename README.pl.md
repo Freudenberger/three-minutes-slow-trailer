@@ -55,12 +55,10 @@ W tym repozytorium jest gotowy zwiastun, bez kodu źródłowego gry.
 ---
 
 <div align="center">
-<sub>
 
-Pomysł, scenariusz, reżyseria i wykonanie: <b>Freudenberger</b>.<br>
-Muzyka i grafiki powstały z pomocą narzędzi AI, pod kierunkiem autora.<br>
-© 2026 Freudenberger. [Wszelkie prawa zastrzeżone](LICENSE.md).<br>
-Gra powstaje w [Godot Engine](https://godotengine.org). [Licencje innych autorów](THIRD-PARTY.md).
+<sub>Pomysł, scenariusz, reżyseria i wykonanie: <b>Freudenberger</b>.</sub><br>
+<sub>Muzyka i grafiki powstały z pomocą narzędzi AI, pod kierunkiem autora.</sub><br>
+<sub>© 2026 Freudenberger. [Wszelkie prawa zastrzeżone](LICENSE.md).</sub><br>
+<sub>Gra powstaje w [Godot Engine](https://godotengine.org). [Licencje innych autorów](THIRD-PARTY.md).</sub>
 
-</sub>
 </div>

@@ -55,12 +55,10 @@ To hear when there is more, choose **Watch → Custom → Releases** at the top 
 ---
 
 <div align="center">
-<sub>
 
-Concept, screenplay, direction and production: <b>Freudenberger</b>.<br />
-Music and artwork made with the help of AI tools, under the author's direction.<br />
-© 2026 Freudenberger. [All rights reserved](LICENSE.md).<br />
-Made with [Godot Engine](https://godotengine.org). [Third-party licences](THIRD-PARTY.md).
+<sub>Concept, screenplay, direction and production: <b>Freudenberger</b>.</sub><br>
+<sub>Music and artwork made with the help of AI tools, under the author's direction.</sub><br>
+<sub>© 2026 Freudenberger. [All rights reserved](LICENSE.md).</sub><br>
+<sub>Made with [Godot Engine](https://godotengine.org). [Third-party licences](THIRD-PARTY.md).</sub>
 
-</sub>
 </div>
