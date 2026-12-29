@@ -6,7 +6,7 @@
 
 <br><br>
 
-**Wrzesień 1982. Siedemset mil, jedna walizka i taśma, którą trzeba odebrać do czwartku.**
+**Wrzesień 1982. Siedemset mil po taśmę, o której Walter nie chce rozmawiać.**
 
 <br>
 
@@ -20,10 +20,11 @@
 
 ## Historia
 
-W marcu Walter wysyła uszkodzoną taśmę koledze w Westhaven. We wrześniu przychodzi list: część udało się odzyskać.
-Taśma czeka na stacji do czwartku, do ósmej wieczorem. Potem stację zamykają i wszystko wywożą.
+„Siedemset mil? Po taśmę?” – pyta urzędniczka na poczcie. Walter nie odpowiada.
 
-Mógłby poprosić, żeby mu ją odesłano. Woli pojechać sam.
+Jest marzec. Uszkodzona taśma jedzie do kolegi, który pilnuje stacji radiowej pod Westhaven. We wrześniu przychodzi list: część udało się odzyskać. Walter ma czas do czwartku, do ósmej wieczorem. Potem stację zamykają i wszystko wywożą.
+
+Taśma mogła wrócić pocztą. We wtorek rano Walter stawia w kombi zamkniętą walizkę i rusza na zachód.
 
 <table>
   <tr>
@@ -35,11 +36,14 @@ Mógłby poprosić, żeby mu ją odesłano. Woli pojechać sam.
 
 ## Gra
 
-**Trzy minuty spóźnienia** (*Three Minutes Slow*) to opowieść drogi dla jednego gracza, część cyklu *Miles of Static*.
-Jedziesz starym kombi na zachód, szukasz stacji w radiu, czytasz papierową mapę i decydujesz, gdzie stanąć i z kim porozmawiać.
+Przed tobą trzy dni za kierownicą starego kombi. Stacje w radiu pojawiają się i po kilku milach toną w szumie, a przy drodze czekają motele, bary i ludzie, z którymi można pogadać.
+
+Nocą Walter zatrzymuje się przy automacie i prosi o połączenie z domem. Po trzech minutach odzywa się centrala. Walter odkłada słuchawkę i jedzie dalej.
+
+Gdzieś przed Westhaven zrozumiesz, po co mu ta taśma. I dlaczego nie chciał, żeby przyszła pocztą.
 
 > [!NOTE]
-> Gra wciąż powstaje. Grafika i dźwięk mogą się zmienić.
+> **Trzy minuty spóźnienia** (*Three Minutes Slow*) to gra dla jednego gracza, pierwsza część cyklu *Miles of Static*. Wciąż powstaje, więc grafika i dźwięk mogą się jeszcze zmienić. Planowana premiera: 2027.
 
 ## Zwiastun
 
@@ -49,8 +53,8 @@ Jedziesz starym kombi na zachód, szukasz stacji w radiu, czytasz papierową map
 | **Języki** | polski, angielski |
 | **Wymagania** | aktualna przeglądarka na komputerze, z obsługą WebGL 2 |
 
-W tym repozytorium jest gotowy zwiastun, bez kodu źródłowego gry.
-Żeby dostać wiadomość o nowościach, wybierz **Watch → Custom → Releases** u góry strony.
+To repozytorium zawiera sam zwiastun, bez kodu źródłowego gry.
+Chcesz wiedzieć o nowościach? Wybierz **Watch → Custom → Releases** u góry strony.
 
 ---
 
@@ -59,6 +63,6 @@ W tym repozytorium jest gotowy zwiastun, bez kodu źródłowego gry.
 <sub>Pomysł, scenariusz, reżyseria i wykonanie: <b>Freudenberger</b>.</sub><br>
 <sub>Muzyka i grafiki powstały z pomocą narzędzi AI, pod kierunkiem autora.</sub><br>
 <sub>© 2026 Freudenberger. [Wszelkie prawa zastrzeżone](LICENSE.md).</sub><br>
-<sub>Gra powstaje w [Godot Engine](https://godotengine.org). [Licencje innych autorów](THIRD-PARTY.md).</sub>
+<sub>Gra powstaje w [Godot Engine](https://godotengine.org). [Licencje użytych składników](THIRD-PARTY.md).</sub>
 
 </div>

@@ -6,7 +6,7 @@
 
 <br><br>
 
-**September 1982. Seven hundred miles, one suitcase, and a tape that has to be picked up by Thursday.**
+**September 1982. Seven hundred miles for a tape Walter won't talk about.**
 
 <br>
 
@@ -20,10 +20,11 @@
 
 ## The story
 
-In March, Walter mails a damaged tape to a friend in Westhaven. In September a letter comes back: part of it has been saved.
-He has until Thursday, eight in the evening. Then the station closes and everything goes.
+“Seven hundred miles? For a tape?” asks the clerk at the post office. Walter doesn't answer.
 
-He could have it mailed. He gets in the car.
+It is March. The damaged tape goes to a friend who minds a radio station near Westhaven. In September a letter comes: part of it has been saved. Walter has until Thursday, eight in the evening. Then the station closes and everything goes.
+
+The tape could have come by mail. On Tuesday morning Walter puts a closed suitcase in the station wagon and heads west.
 
 <table>
   <tr>
@@ -35,11 +36,14 @@ He could have it mailed. He gets in the car.
 
 ## The game
 
-**Three Minutes Slow** is a single-player road story, and part of the *Miles of Static* series.
-You drive an old station wagon west, turn the radio dial, read a paper map, and decide where to stop and who to talk to.
+Ahead of you are three days at the wheel of an old station wagon. Radio stations come in and fade into static a few miles on, and along the road there are motels, diners and people to talk to.
+
+At night Walter stops at a pay phone and asks for his home number. After three minutes the operator comes on. He hangs up and drives on.
+
+Somewhere before Westhaven you will understand what he wants with that tape. And why he didn't want it to come by mail.
 
 > [!NOTE]
-> The game is still being made. Pictures and sound may change.
+> **Three Minutes Slow** is a single-player game, the first episode of *Miles of Static*. It is still being made, and pictures and sound may change. Planned release: 2027.
 
 ## The teaser
 
@@ -49,8 +53,8 @@ You drive an old station wagon west, turn the radio dial, read a paper map, and 
 | **Languages** | English, Polish |
 | **Needs** | A current desktop browser with WebGL 2 |
 
-This repository holds the finished teaser, not the source code of the game.
-To hear when there is more, choose **Watch → Custom → Releases** at the top of this page.
+This repository holds only the teaser, not the source code of the game.
+Want to hear when there is news? Choose **Watch → Custom → Releases** at the top of this page.
 
 ---
 
