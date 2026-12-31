@@ -79,7 +79,7 @@ const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search).get("lang");
 const lang = ["en", "pl"].includes(asked) ? asked : (navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en";
 document.documentElement.lang = lang;
-$("canvas").setAttribute("aria-label", "Miles of Static: Three Minutes Slow");
+$("canvas").setAttribute("aria-label", document.title === "Miles of Static" ? document.title : "Miles of Static: " + document.title);
 if (asked === lang) {   // Godot asks the browser for its language, so the browser answers with the one that was chosen
   try { Object.defineProperty(navigator, "language", { get: () => lang, configurable: true }); } catch (e) { /* then it stays the one of the browser */ }
 }
@@ -183,7 +183,7 @@ else if (typeof Engine === "undefined") trouble("lost");
 else {
   const missing = Engine.getMissingFeatures({ threads: false });
   if (missing.length) trouble("browser", missing.join(", "));
-  else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11953096,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({ onProgress: progress }).then(found, e => trouble("lost", e));
+  else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12042352,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({ onProgress: progress }).then(found, e => trouble("lost", e));
 }
 </script>
 </body>
